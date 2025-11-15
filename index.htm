@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blender Portfolio - 3D Artist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo">
+            <i class="fas fa-leaf"></i>
+            <span>Blender Portfolio</span>
+          </div>
+          <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li>
+              <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="autumn-elements">
+        <div class="autumn-element autumn-1">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <div class="autumn-element autumn-2">
+          <i class="fas fa-tree"></i>
+        </div>
+        <div class="autumn-element autumn-3">
+          <i class="fas fa-seedling"></i>
+        </div>
+        <div class="autumn-element autumn-4">
+          <i class="fas fa-acorn"></i>
+        </div>
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <h1>Blender <span>3D Creations</span></h1>
+          <p>
+            A three-dimensional art that brings warm worlds and real characters to life
+            through modeling and animation.
+          </p>
+          <div class="btn-container">
+            <a href="#projects" class="btn">Discover my projects</a>
+            <a href="#contact" class="btn btn-secondary">Let's connect</a>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- Projects Section -->
+<section class="projects" id="projects">
+    <div class="container">
+        <h2 class="section-title">My Projects</h2>
+        <div class="projects-grid">
+            <!-- Project 1 -->
+          <div class="project-card">
+    <div class="project-img">
+        <img src="assets/images/projects/table/thumbnail.jpg" alt="3D Table Render" 
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="project-fallback">
+            <i class="fas fa-chair"></i>
+        </div>
+    </div>
+    <div class="project-info">
+        <h3>Modern Table</h3>
+        <p>
+            Elegant modern table design with realistic wood textures, 
+            precise modeling, and professional lighting setup.
+        </p>
+        
+        <!-- Simple Project Action Buttons -->
+        <div class="project-actions">
+            <button class="action-btn" data-project="table" data-type="report">
+                <i class="fas fa-file-pdf"></i>
+                Report
+            </button>
+            <button class="action-btn" data-project="table" data-type="blender">
+                <i class="fas fa-cube"></i>
+                Blender File
+            </button>
+            <button class="action-btn" data-project="table" data-type="render">
+                <i class="fas fa-image"></i>
+                Render
+            </button>
+        </div>
+    </div>
+</div>
+          <!-- Project 2 - CHANGED TO Tea_cup -->
+<div class="project-card">
+    <div class="project-img">
+        <img src="assets/images/projects/Tea_cup/thumbnail.jpg" alt="Tea Cup 3D Scene" 
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="project-fallback">
+            <i class="fas fa-mug-hot"></i>
+        </div>
+    </div>
+    <div class="project-info">
+        <h3>Tea Cup</h3>
+        <p>
+            Beautiful tea cup with detailed textures and realistic materials.
+        </p>
+        
+        <!-- CHANGED THESE BUTTONS -->
+        <div class="project-actions">
+            <button class="action-btn" data-project="Tea_cup" data-type="report">
+                <i class="fas fa-file-pdf"></i>
+                Report
+            </button>
+            <button class="action-btn" data-project="Tea_cup" data-type="blender">
+                <i class="fas fa-cube"></i>
+                Blender File
+            </button>
+            <button class="action-btn" data-project="Tea_cup" data-type="render">
+                <i class="fas fa-image"></i>
+                Render
+            </button>
+        </div>
+    </div>
+</div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="assets/images/projects/migratory-birds/thumbnail.jpg" alt="Migratory Birds Animation" 
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                    <div class="project-fallback">
+                        <i class="fas fa-feather-alt"></i>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3>Migratory Birds</h3>
+                    <p>
+                        Creation of a forest environment with autumn foliage, warm lighting, 
+                        and peaceful atmosphere.
+                    </p>
+                    
+                    <!-- Simple Project Action Buttons -->
+                    <div class="project-actions">
+                        <button class="action-btn" data-project="migratory-birds" data-type="report">
+                            <i class="fas fa-file-pdf"></i>
+                            Report
+                        </button>
+                        <button class="action-btn" data-project="migratory-birds" data-type="blender">
+                            <i class="fas fa-cube"></i>
+                            Blender File
+                        </button>
+                        <button class="action-btn" data-project="migratory-birds" data-type="render">
+                            <i class="fas fa-image"></i>
+                            Render
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-content">
+          <div class="about-text">
+            <h2>About Me</h2>
+            <p>
+             Kirat Bouhra a Master’s student in Data Engineering and Web Technology at Université Ferhat Abbas Sétif 1.
+I am passionate about technology, web development, and building practical digital solutions.
+
+I have a solid foundation in web development and programming, 
+I am continuously improving my skills through personal projects, university work, and hands-on practice.
+ My goal is to become a versatile developer capable of creating efficient, well-designed, and meaningful applications.
+            </p>
+            <div class="skills">
+              <span class="skill">HTML & CSS</span>
+              <span class="skill">JavaScript</span>
+              <span class="skill">Python</span>
+              <span class="skill">Django</span>
+              <span class="skill">SQL</span>
+            </div>
+          </div>
+          <div class="about-image">
+            <div class="profile-container">
+              <i class="fas fa-user profile-icon"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2 class="section-title">Let's Work Together</h2>
+        <div class="contact-form">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Your Message</label>
+              <textarea id="message" required></textarea>
+            </div>
+            <button type="submit" class="btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="social-links">
+          <a href="#"><i class="fab fa-artstation"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+        <p class="copyright">
+          &copy; 2025 Blender Portfolio. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
