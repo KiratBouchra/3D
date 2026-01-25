@@ -14,7 +14,601 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <style>
+      :root {
+        --primary-dark: #0a0a0a;
+        --secondary-dark: #121212;
+        --accent-color: #9c27b0;
+        --accent-light: #ba68c8;
+        --accent-dark: #7b1fa2;
+        --text-primary: #ffffff;
+        --text-secondary: #b0b0b0;
+        --card-bg: #1a1a1a;
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--primary-dark);
+        color: var(--text-primary);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header & Navigation */
+      header {
+        background-color: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(10px);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(156, 39, 176, 0.2);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+      }
+
+      .logo {
+        font-family: "Raleway", sans-serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--accent-color);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo i {
+        color: var(--accent-light);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        color: var(--text-primary);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+        position: relative;
+        padding: 5px 0;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent-light);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--accent-color);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 180px 0 100px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark) 0%,
+          var(--secondary-dark) 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          var(--accent-dark) 0%,
+          transparent 70%
+        );
+        opacity: 0.1;
+        z-index: 0;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+      }
+
+      .hero h1 {
+        font-family: "Raleway", sans-serif;
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        background: linear-gradient(
+          90deg,
+          var(--accent-color),
+          var(--accent-light)
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        line-height: 1.2;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        margin-bottom: 30px;
+        max-width: 600px;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: linear-gradient(
+          90deg,
+          var(--accent-color),
+          var(--accent-dark)
+        );
+        color: white;
+        padding: 15px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        box-shadow: 0 5px 15px rgba(156, 39, 176, 0.3);
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(156, 39, 176, 0.4);
+      }
+
+      /* Section Styles */
+      section {
+        padding: 100px 0;
+      }
+
+      .section-title {
+        font-family: "Raleway", sans-serif;
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 60px;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--accent-color),
+          var(--accent-light)
+        );
+        border-radius: 2px;
+      }
+
+      /* About Section */
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+      }
+
+      .about-text h3 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        color: var(--accent-light);
+      }
+
+      .skills {
+        margin-top: 30px;
+      }
+
+      .skill-item {
+        margin-bottom: 20px;
+      }
+
+      .skill-name {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+      }
+
+      .skill-bar {
+        height: 8px;
+        background-color: var(--secondary-dark);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .skill-progress {
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--accent-color),
+          var(--accent-light)
+        );
+        border-radius: 4px;
+      }
+
+      /* Practical Work Section */
+      .practical-work {
+        background-color: var(--secondary-dark);
+      }
+
+      .work-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+      }
+
+      .work-card {
+        background-color: var(--card-bg);
+        border-radius: 10px;
+        overflow: hidden;
+        transition: var(--transition);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .work-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        border-color: rgba(156, 39, 176, 0.3);
+      }
+
+      .work-image {
+        height: 200px;
+        overflow: hidden;
+      }
+
+      .work-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .work-card:hover .work-image img {
+        transform: scale(1.05);
+      }
+
+      .work-content {
+        padding: 25px;
+      }
+
+      .work-title {
+        font-size: 1.4rem;
+        margin-bottom: 15px;
+        color: var(--accent-light);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .work-title i {
+        color: var(--accent-color);
+      }
+
+      .work-description {
+        color: var(--text-secondary);
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+      }
+
+      .work-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .tech-tag {
+        background-color: rgba(156, 39, 176, 0.1);
+        color: var(--accent-light);
+        padding: 5px 12px;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        border: 1px solid rgba(156, 39, 176, 0.2);
+      }
+
+      .work-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .work-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-primary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: var(--transition);
+        padding: 8px 15px;
+        border-radius: 5px;
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      .work-link:hover {
+        background-color: var(--accent-color);
+        color: white;
+      }
+
+      /* Contact Section */
+      .contact-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+      }
+
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .contact-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(
+          135deg,
+          var(--accent-color),
+          var(--accent-dark)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+      }
+
+      .contact-form {
+        background-color: var(--card-bg);
+        padding: 30px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 15px;
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+        color: var(--text-primary);
+        font-family: "Poppins", sans-serif;
+        transition: var(--transition);
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--accent-color);
+      }
+
+      textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--secondary-dark);
+        padding: 50px 0 30px;
+        text-align: center;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .social-link {
+        width: 50px;
+        height: 50px;
+        background-color: var(--card-bg);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-primary);
+        text-decoration: none;
+        transition: var(--transition);
+        font-size: 1.2rem;
+      }
+
+      .social-link:hover {
+        background-color: var(--accent-color);
+        transform: translateY(-5px);
+      }
+
+      .copyright {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      /* Modal for videos/images */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+        z-index: 2000;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .modal.active {
+        display: flex;
+        opacity: 1;
+      }
+
+      .modal-content {
+        max-width: 90%;
+        max-height: 90%;
+        position: relative;
+      }
+
+      .modal-content video,
+      .modal-content img {
+        width: 100%;
+        height: auto;
+        max-height: 80vh;
+        border-radius: 10px;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: -40px;
+        right: 0;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 992px) {
+        .hero h1 {
+          font-size: 2.8rem;
+        }
+
+        .about-content,
+        .contact-content {
+          grid-template-columns: 1fr;
+        }
+
+        .work-grid {
+          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          position: fixed;
+          top: 80px;
+          left: 0;
+          width: 100%;
+          background-color: var(--secondary-dark);
+          flex-direction: column;
+          align-items: center;
+          padding: 30px 0;
+          gap: 25px;
+          transform: translateY(-100%);
+          opacity: 0;
+          visibility: hidden;
+          transition: var(--transition);
+          border-bottom: 1px solid rgba(156, 39, 176, 0.2);
+        }
+
+        .nav-links.active {
+          transform: translateY(0);
+          opacity: 1;
+          visibility: visible;
+        }
+
+        .mobile-menu-btn {
+          display: block;
+        }
+
+        .hero h1 {
+          font-size: 2.3rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .hero {
+          padding: 150px 0 80px;
+        }
+
+        .hero h1 {
+          font-size: 1.8rem;
+        }
+
+        .work-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .work-links {
+          flex-direction: column;
+        }
+      }
+    </style>
   </head>
   <body>
     <!-- Header -->
@@ -224,6 +818,7 @@
                 >
                   <i class="fas fa-image"></i> Final Render
                 </a>
+                <!-- SUPPRIMÉ: Lien vers le rapport PDF qui n'existe pas -->
                 <a
                   href="assets/blend_files/table/main-scene.blend"
                   class="work-link blend-download"
@@ -337,6 +932,14 @@
                   download="threejs-report.pdf"
                 >
                   <i class="fas fa-file-pdf"></i> Work Report
+                </a>
+                <a
+                  href="threejs-demo/index.html"
+                  class="work-link"
+                  data-type="code"
+                  target="_blank"
+                >
+                  <i class="fas fa-code"></i> Source Code
                 </a>
               </div>
             </div>
@@ -498,6 +1101,289 @@
       </div>
     </div>
 
-    <script src="script.js"></script>
+    <script>
+      // Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const navLinks = document.getElementById("navLinks");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        mobileMenuBtn.innerHTML = navLinks.classList.contains("active")
+          ? '<i class="fas fa-times"></i>'
+          : '<i class="fas fa-bars"></i>';
+      });
+
+      // Close mobile menu when clicking a link
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+          mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+      });
+
+      // Work Links Handling
+      const workLinks = document.querySelectorAll(".work-link");
+      const modal = document.getElementById("projectModal");
+      const modalVideo = document.getElementById("modalVideo");
+      const modalImage = document.getElementById("modalImage");
+      const modalInfo = document.getElementById("modalInfo");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDescription = document.getElementById("modalDescription");
+      const modalDownload = document.getElementById("modalDownload");
+      const closeModal = document.getElementById("closeModal");
+
+      // Function to force download
+      function forceDownload(url, filename) {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      // Handle different video formats
+      function getVideoSource(src) {
+        const formats = ["mp4", "webm", "ogg", "mkv"];
+        const videoSrc = src.toLowerCase();
+
+        // Check if the source is already a video file
+        if (formats.some((format) => videoSrc.endsWith("." + format))) {
+          return src;
+        }
+
+        // Try different formats
+        for (const format of formats) {
+          const testSrc = src.replace(/\.\w+$/, "") + "." + format;
+          if (testSrc.toLowerCase().endsWith("." + format)) {
+            return testSrc;
+          }
+        }
+
+        return src;
+      }
+
+      workLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          // Pour les liens "Live Demo" et "Source Code" du projet Three.js,
+          // on ne veut pas empêcher le comportement par défaut
+          // car ils ouvrent une nouvelle page
+          const linkType = link.getAttribute("data-type");
+          const href = link.getAttribute("href");
+
+          // Si c'est un lien direct vers une page HTML (comme threejs-demo/index.html)
+          // et qu'il a un target="_blank", on le laisse ouvrir normalement
+          if (
+            href &&
+            (linkType === "demo" || linkType === "code") &&
+            href.includes(".html")
+          ) {
+            // On laisse le lien s'ouvrir normalement dans un nouvel onglet
+            return;
+          }
+
+          e.preventDefault();
+
+          const linkSrc = link.getAttribute("data-src");
+          const filename = link.getAttribute("data-filename");
+          const downloadAttr = link.getAttribute("download");
+
+          // Handle .blend file downloads
+          if (link.classList.contains("blend-download") && href) {
+            forceDownload(href, downloadAttr || filename);
+            return;
+          }
+
+          // Handle PDF downloads
+          if (linkType === "pdf" && href && href !== "#") {
+            if (downloadAttr) {
+              forceDownload(href, downloadAttr);
+            } else {
+              window.open(href, "_blank");
+            }
+            return;
+          }
+
+          // Get work card info for modal
+          const workCard = link.closest(".work-card");
+          const workTitle = workCard.querySelector(".work-title").textContent;
+          const workDescription =
+            workCard.querySelector(".work-description").textContent;
+
+          // Hide all modal content first
+          modalVideo.style.display = "none";
+          modalImage.style.display = "none";
+          modalInfo.style.display = "none";
+
+          if (linkType === "video") {
+            modalVideo.style.display = "block";
+            const videoSource = getVideoSource(linkSrc);
+            modalVideo.innerHTML = `<source src="${videoSource}" type="video/mp4">
+                                   <source src="${videoSource.replace(".mkv", ".webm")}" type="video/webm">
+                                   <source src="${videoSource.replace(".mkv", ".ogg")}" type="video/ogg">
+                                   Your browser does not support the video tag.`;
+            modalVideo.load();
+            modalVideo
+              .play()
+              .catch((e) => console.log("Video autoplay failed:", e));
+          } else if (linkType === "image") {
+            modalImage.style.display = "block";
+            modalImage.src = linkSrc || "";
+            modalImage.alt = workTitle;
+          } else if (linkType === "pdf" || linkType === "blend") {
+            // Show download information for files
+            modalInfo.style.display = "block";
+            modalTitle.textContent = workTitle;
+            modalDescription.textContent = `Download: ${filename}`;
+
+            if (href && href !== "#") {
+              modalDownload.href = href;
+              modalDownload.download = filename;
+              modalDownload.style.display = "inline-block";
+            } else {
+              modalDownload.style.display = "none";
+            }
+          }
+
+          modal.classList.add("active");
+          document.body.style.overflow = "hidden";
+        });
+      });
+
+      // Close Modal
+      closeModal.addEventListener("click", () => {
+        modal.classList.remove("active");
+        if (modalVideo) {
+          modalVideo.pause();
+          modalVideo.currentTime = 0;
+        }
+        document.body.style.overflow = "auto";
+      });
+
+      // Close modal when clicking outside or pressing Escape
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          modal.classList.remove("active");
+          if (modalVideo) {
+            modalVideo.pause();
+            modalVideo.currentTime = 0;
+          }
+          document.body.style.overflow = "auto";
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("active")) {
+          modal.classList.remove("active");
+          if (modalVideo) {
+            modalVideo.pause();
+            modalVideo.currentTime = 0;
+          }
+          document.body.style.overflow = "auto";
+        }
+      });
+
+      // Form Submission
+      const contactForm = document.getElementById("contactForm");
+
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Get form values
+        const name = contactForm.querySelector('input[type="text"]').value;
+        const email = contactForm.querySelector('input[type="email"]').value;
+
+        // In a real project, you would send this data to a server
+        alert(
+          `Thank you ${name}! Your message has been sent. I will reply to ${email} as soon as possible.`,
+        );
+        contactForm.reset();
+      });
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          if (this.getAttribute("href") === "#") return;
+
+          e.preventDefault();
+          const targetId = this.getAttribute("href");
+          const targetElement = document.querySelector(targetId);
+
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Scroll effect on header
+      window.addEventListener("scroll", () => {
+        const header = document.querySelector("header");
+        if (window.scrollY > 100) {
+          header.style.backgroundColor = "rgba(10, 10, 10, 0.98)";
+          header.style.boxShadow = "0 5px 20px rgba(0, 0, 0, 0.3)";
+        } else {
+          header.style.backgroundColor = "rgba(10, 10, 10, 0.95)";
+          header.style.boxShadow = "none";
+        }
+      });
+
+      // Skill bars animation on scroll
+      const skillBars = document.querySelectorAll(".skill-progress");
+
+      function animateSkillBars() {
+        skillBars.forEach((bar) => {
+          const width = bar.style.width;
+          bar.style.width = "0";
+
+          setTimeout(() => {
+            bar.style.transition = "width 1.5s ease-in-out";
+            bar.style.width = width;
+          }, 300);
+        });
+      }
+
+      // Check if skills section is in view
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateSkillBars();
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+
+      const skillsSection = document.querySelector(".skills");
+      if (skillsSection) {
+        observer.observe(skillsSection);
+      }
+
+      // Initialize with skills already animated if section is in view
+      window.addEventListener("load", () => {
+        if (skillsSection) {
+          const skillsRect = skillsSection.getBoundingClientRect();
+          if (skillsRect.top < window.innerHeight && skillsRect.bottom > 0) {
+            animateSkillBars();
+          }
+        }
+      });
+
+      // Work cards hover effect enhancement
+      const workCards = document.querySelectorAll(".work-card");
+      workCards.forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          card.style.transform = "translateY(-10px) scale(1.02)";
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "translateY(0) scale(1)";
+        });
+      });
+    </script>
   </body>
 </html>
