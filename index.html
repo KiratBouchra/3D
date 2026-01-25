@@ -818,7 +818,6 @@
                 >
                   <i class="fas fa-image"></i> Final Render
                 </a>
-                <!-- SUPPRIMÉ: Lien vers le rapport PDF qui n'existe pas -->
                 <a
                   href="assets/blend_files/table/main-scene.blend"
                   class="work-link blend-download"
@@ -933,14 +932,7 @@
                 >
                   <i class="fas fa-file-pdf"></i> Work Report
                 </a>
-                <a
-                  href="threejs-demo/index.html"
-                  class="work-link"
-                  data-type="code"
-                  target="_blank"
-                >
-                  <i class="fas fa-code"></i> Source Code
-                </a>
+                <!-- SUPPRIMÉ: Bouton "Source Code" -->
               </div>
             </div>
           </div>
@@ -1165,7 +1157,7 @@
 
       workLinks.forEach((link) => {
         link.addEventListener("click", (e) => {
-          // Pour les liens "Live Demo" et "Source Code" du projet Three.js,
+          // Pour les liens "Live Demo" du projet Three.js,
           // on ne veut pas empêcher le comportement par défaut
           // car ils ouvrent une nouvelle page
           const linkType = link.getAttribute("data-type");
@@ -1173,11 +1165,7 @@
 
           // Si c'est un lien direct vers une page HTML (comme threejs-demo/index.html)
           // et qu'il a un target="_blank", on le laisse ouvrir normalement
-          if (
-            href &&
-            (linkType === "demo" || linkType === "code") &&
-            href.includes(".html")
-          ) {
+          if (href && linkType === "demo" && href.includes(".html")) {
             // On laisse le lien s'ouvrir normalement dans un nouvel onglet
             return;
           }
